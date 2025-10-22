@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="auth-wide">
+    <div class="auth-left">
+        <img src="{% static 'image/yellowsheild-removebg-preview.png' %}" alt="BrainGame Logo" class="auth-logo">
+        <h1 class="brand-title">BrainGame</h1>
+        <p class="brand-tagline">Join the challenge and grow smarter!</p>
+    </div>
+
+    <div class="auth-right">
+        <h2>Create Account</h2>
+
+        <!-- Message area -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'signup' %}">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password1" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password2" placeholder="Confirm Password" required>
+            </div>
+            <button type="submit" class="btn auth-btn">Sign Up</button>
+        </form>
+
+        <p class="switch-text">Already have an account? <a href="{% url 'signin' %}">Sign in</a></p>
+    </div>
+</div>
+{% endblock %}

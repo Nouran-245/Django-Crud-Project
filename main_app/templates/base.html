@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BrainGame</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" sizes="180x180" href="{% static 'image/yellowsheild-removebg-preview.png' %}">
+    
+</head>
+<body>
+<header>
+  {% if user.is_authenticated %}
+    <h3>Player: {{ user.username }}</h3>
+    <img src="{% static 'image/yellowword-removebg-preview.png' %}" alt="logo">
+    <div class="logout-container">
+      <a href="{% url 'signout' %}" class="btn logout-btn">Logout</a>
+    </div>
+  {% else %}
+    <img src="{% static 'image/yellowword-removebg-preview.png' %}" alt="logo">
+  {% endif %}
+</header>
+
+
+
+    <div class="container welcome-page">
+        {% block content %}
+        <img src="{% static 'image/yellowsheild-removebg-preview.png' %}" alt="logo">
+        <h2 class="page-title">Welcome to BrainGame!</h2>
+        <p class="welcome-text">Challenge your brain, level up, and track your progress.</p>
+        <a href="{% url 'signin' %}" class="btn start-btn">Let's Start</a>
+        {% endblock %}
+    </div>
+
+    <footer>
+        &copy; {{ year }} BrainGame. All rights reserved.
+    </footer>
+</body>
+</html>

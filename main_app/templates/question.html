@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="page-title">Level {{ level.name }} Question</h2>
+
+<div class="question-box">
+<p class="question-text">{{ question_text }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="answer" placeholder="Type your answer here..." required class="input-field">
+    <button type="submit" class="btn">Submit Answer</button>
+</form>
+
+{% if message %}
+<p class="result-message">{{ message }}</p>
+{% endif %}
+</div>
+{% endblock %}

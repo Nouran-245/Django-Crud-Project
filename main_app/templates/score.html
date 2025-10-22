@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="page-title">My Scores</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Level</th>
+            <th>Dance Challenges</th>
+            <th>What Learned</th>
+            <th>Comments</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for score in object_list %}
+        <tr>
+            <td>{{ score.level.name }}</td>
+            <td>{{ score.dance_challenges }}</td>
+            <td>{{ score.what_learned }}</td>
+            <td>{{ score.comments }}</td>
+            <td>{{ score.created_at|date:"Y-m-d H:i" }}</td>
+            <td>
+                <a href="{% url 'score-update' score.pk %}" class="btn small-btn">Edit</a>
+                <a href="{% url 'score-delete' score.pk %}" class="btn small-btn delete-btn">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No scores available.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'home' %}" class="btn" style="margin-top: 15px; display: inline-block;">Back to Home</a>
+
+{% endblock %}
